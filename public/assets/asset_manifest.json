@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-22T00:00:00Z",
+  "canonLocked": false,
+  "budgets": {
+    "maxCharacterImageBytes": 256000,
+    "maxInitialLoadBytes": 3145728
+  },
+  "assets": [
+    {
+      "id": "s1_hoodie_desk_shy",
+      "stage": 1,
+      "category": "heroine",
+      "outfit": "oversized_hoodie",
+      "pose": "sitting_desk",
+      "expression": "shy",
+      "prompt": "PENDING PHASE 1A-1C CANON LOCK",
+      "status": "todo",
+      "filePath": "assets/img/heroine/s1/oversized_hoodie_sitting_desk_shy.webp",
+      "tags": ["stage1", "room_cam", "adult_23"]
+    },
+    {
+      "id": "s1_pov_lean_shy",
+      "stage": 1,
+      "category": "heroine_pov",
+      "outfit": "oversized_hoodie",
+      "pose": "lean_in_webcam",
+      "expression": "flustered",
+      "prompt": "PENDING PHASE 1A-1C CANON LOCK",
+      "status": "todo",
+      "filePath": "assets/img/heroine/s1/pov_oversized_hoodie_lean_flustered.webp",
+      "tags": ["stage1", "pov", "adult_23"]
+    },
+    {
+      "id": "s1_fg_socks_boop",
+      "stage": 1,
+      "category": "foreground",
+      "outfit": "mismatched_socks",
+      "pose": "lens_poke",
+      "expression": "none",
+      "prompt": "PENDING PHASE 1A-1C CANON LOCK",
+      "status": "todo",
+      "filePath": "assets/img/heroine/s1/fg_mismatched_socks_boop.webp",
+      "tags": ["stage1", "pov", "feet", "foreground", "adult_23"]
+    },
+    {
+      "id": "s1_room_bg",
+      "stage": 1,
+      "category": "background",
+      "outfit": "none",
+      "pose": "none",
+      "expression": "none",
+      "prompt": "PENDING PHASE 1C/P2 ROOM GENERATION",
+      "status": "todo",
+      "filePath": "assets/img/backgrounds/s1_room.webp",
+      "tags": ["stage1", "background"]
+    }
+  ]
+}
