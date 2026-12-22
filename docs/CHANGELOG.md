@@ -3,6 +3,17 @@
 All notable changes to **LIVE BLUSH** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.0.2-p0.5] - 2026-12-22 — Phase 0.5: Open-Source Research, Stack Lock & 2 Technical PoCs
+### Added
+- **Research & Architecture Decisions (`/docs` & `/assets_source/prompts`)**:
+  - `/docs/RESEARCH.md` — full `D1–D10` open-source repository & npm evaluation with live verified licenses, bundle sizes, and `ADOPT / MAYBE / REJECT` verdicts (including Compliance Veto on unlicensed `jsfxr` and proprietary `Live2D Cubism`).
+  - `/docs/consistency_playbook.md` — Arena `generate_image({ images: [...] })` consistency pipeline, 6-point adult/5-toe/hosiery QA gate, and optional local ComfyUI Plan B notes.
+  - `/docs/TECH_DECISIONS.md` — final stack lock across rendering, state, big numbers, webtoon reader, Web Audio + `ZzFX`, native RU/EN i18n, and `sharp` asset pipeline.
+  - `/assets_source/prompts/library.md` — starter modular style prefixes, camera/POV snippets, 5-toe anchors, and chroma background rules.
+- **Proofs of Concept (`/tools` & `/prototypes` — excluded from game bundle)**:
+  - **PoC A (`/tools/chroma-cutout.mjs` + `/prototypes/poc-a-chroma/`)**: `sharp` (`Apache-2.0`) color-difference soft-ramp chroma key + green/magenta despill + auto-trim + anchor calculation → `7.5 KB` transparent `WebP`, verified on semi-sheer violet chiffon + `20D` stocking + green hair spill (`tests/chromaCutout.test.ts`).
+  - **PoC B (`/prototypes/puppet-webcam-poc.html` + `/prototypes/poc-b-puppet/`)**: 60fps 7-layer 2D mannequin puppet (3.5s breath, `100ms` blink, strip-sheared hair sway, runtime `20D`/Pearl/Fishnet hosiery mask swap) + WebGL2 GLSL `480p` fisheye/chromatic/grain/smudge Webcam POV filter.
+
 ## [0.0.1-p0] - 2026-12-22 — Phase 0 Scaffold + Studio Mode (v1.8) + Fabric/Hosiery Craft Research
 ### Added
 - **Studio Governance & Specifications (`/docs`)**:

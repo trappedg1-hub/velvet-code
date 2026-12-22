@@ -13,11 +13,13 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "check:assets": "node tools/check-assets.mjs",
+    "cutout:demo": "node tools/chroma-cutout.mjs --demo",
     "prompt:fabric": "node tools/fabric-prompt-helper.mjs",
     "verify": "npm run typecheck && npm test && npm run check:assets && npm run build"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "sharp": "^0.35.6",
     "typescript": "^5.7.2",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"

@@ -58,7 +58,7 @@ The player taps (works her stream & webcam POV), earns money, buys upgrades, unl
 
 ## 3. TECH STACK & REPO
 - **Deployment**: Static web game deployable to GitHub Pages (and Vercel preview), zero backend. Mobile-first (portrait `9:16`), desktop supported (centered column or 2-panel layout).
-- **Stack**: TypeScript + Vite. Rendering: DOM/CSS for UI + Canvas 2D or PixiJS for heroine puppet, webcam POV shaders/filters, VFX, and particles (final engine validated in Phase 0.5 PoC and recorded in `/docs/TECH_DECISIONS.md` for smooth 60fps on mid-range phones). State: small custom store. Tests: Vitest for economy/save/manifest/content logic.
+- **Stack**: TypeScript + Vite. Rendering: DOM/CSS for UI + **Hybrid Layered Canvas 2D Puppet Composer & WebGL2 GLSL Post-FX Filter** for heroine rig, hosiery/fabric masks, Webcam POV (`480p → 1080p`), VFX, and particles (locked in [`/docs/TECH_DECISIONS.md`](TECH_DECISIONS.md) for 60fps on mid-range phones with `0 KB` external runtime bloat; `pixi.js` v8 `MIT` pre-vetted as optional escalation). State: custom deterministic TypeScript store + native `CompressionStream` save export. Asset CLI: `sharp` (`Apache-2.0`) chroma-key + despill → `WebP`. Tests: Vitest.
 - **Directory Structure**:
   - `/src` (`core`, `economy`, `ui`, `scenes`, `systems`, `i18n`, `vfx`)
   - `/public/assets` (`img`, `audio`, `fonts`, `asset_manifest.json`)

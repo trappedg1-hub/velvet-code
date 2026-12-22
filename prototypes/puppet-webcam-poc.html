@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PoC B — Layered 2D Puppet + WebGL2 Cheap Webcam Filter + Hosiery Mask</title>
+    <style>
+      body {
+        margin: 0;
+        background: #0d0718;
+        color: #f8f2ff;
+        font-family: system-ui, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 16px;
+      }
+      .bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        max-width: 540px;
+        justify-content: center;
+        margin-bottom: 12px;
+      }
+      button,
+      select {
+        min-height: 40px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 122, 217, 0.45);
+        background: #22133d;
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .stage-wrap {
+        position: relative;
+        width: 390px;
+        height: 560px;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 2px solid #ff5cc8;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+      }
+      canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        cursor: pointer;
+      }
+      .hud {
+        position: absolute;
+        top: 10px;
+        left: 12px;
+        right: 12px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        font-weight: 800;
+        pointer-events: none;
+        text-shadow: 0 1px 4px #000;
+      }
+    </style>
+  </head>
+  <body>
+    <h2 style="margin:0 0 8px;font-size:1.05rem;color:#7ef9ff;">
+      Phase 0.5 PoC B — Layered 2D Puppet + WebGL2 Webcam Filter (Not Shipped in Bundle)
+    </h2>
+    <div class="bar">
+      <select id="camTier">
+        <option value="480p">Webcam POV: 480p Cracked + Fisheye + Chromatic</option>
+        <option value="720p">Webcam POV: 720p Clean</option>
+        <option value="1080p">Webcam POV: 1080p Pro Bokeh</option>
+        <option value="off">Room Cam (Raw Filter Off)</option>
+      </select>
+      <select id="hosieryMode">
+        <option value="sheer20d">Legwear: 20D Sheer Espresso-Black</option>
+        <option value="pearl20d">Legwear: 20D Sheer Pearl-White</option>
+        <option value="fishnet">Legwear: Cylindrical Fishnet Overlay</option>
+        <option value="cotton">Legwear: Thrift Striped Socks</option>
+      </select>
+      <button id="boopBtn" type="button">Trigger Tap / Lens BOOP!</button>
+    </div>
+
+    <div class="stage-wrap">
+      <canvas id="glCanvas" width="390" height="560"></canvas>
+      <div class="hud">
+        <span id="recBadge" style="color:#ff5c8a;">● REC 480p · GLSL SHADER</span>
+        <span id="fpsLabel" style="color:#7ef9ff;">60 FPS</span>
+      </div>
+    </div>
+
+    <script type="module">
+      // Offscreen 2D canvas composes the 7-layer puppet (back-hair, torso, hosiery-masked legs,
+      // head, 100ms random blink eyes, blush, strip-sheared side hair, foreground smudge).
+      // WebGL2 post-pass applies real barrel fisheye, RGB chromatic aberration, exposure flicker,
+      // scanlines, and sensor grain at 60fps.
+      const W = 390;
+      const H = 560;
+      const puppetCanvas = document.createElement('canvas');
+      puppetCanvas.width = W;
+      puppetCanvas.height = H;
+      const pctx = puppetCanvas.getContext('2d');
+
+      const glCanvas = document.getElementById('glCanvas');
+      const gl = glCanvas.getContext('webgl2');
+
+      const vsSource = `#version 300 es
+        in vec2 aPos;
+        out vec2 vUv;
+        void main() {
+          vUv = aPos * 0.5 + 0.5;
+          vUv.y = 1.0 - vUv.y;
+          gl_Position = vec4(aPos, 0.0, 1.0);
+        }
+      `;
+
+      const fsSource = `#version 300 es
+        precision highp float;
+        in vec2 vUv;
+        uniform sampler2D uTex;
+        uniform float uTime;
+        uniform float uDistort;
+        uniform float uChroma;
+        uniform float uNoise;
+        uniform float uScanline;
+        out vec4 outColor;
+
+        float hash(vec2 p) {
+          return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+        }
+
+        void main() {
+          vec2 centered = vUv - 0.5;
+          float r2 = dot(centered, centered);
+          vec2 warped = 0.5 + centered * (1.0 + uDistort * r2);
+
+          if (warped.x < 0.0 || warped.x > 1.0 || warped.y < 0.0 || warped.y > 1.0) {
+            outColor = vec4(0.03, 0.01, 0.06, 1.0);
+            return;
+          }
+
+          vec2 caOffset = centered * uChroma * (0.4 + r2 * 2.5);
+          float r = texture(uTex, warped + caOffset).r;
+          float g = texture(uTex, warped).g;
+          float b = texture(uTex, warped - caOffset).b;
+          vec3 col = vec3(r, g, b);
+
+          // Auto-exposure flicker + scanlines + sensor grain
+          float flicker = 1.0 + sin(uTime * 7.3) * 0.018 * step(0.001, uNoise);
+          float scan = 1.0 - uScanline * (0.5 + 0.5 * sin(warped.y * 560.0 * 3.14159));
+          float grain = (hash(warped * vec2(390.0, 560.0) + uTime) - 0.5) * uNoise;
+          float vig = smoothstep(0.82, 0.22, length(centered));
+
+          col = col * flicker * scan + grain;
+          col *= mix(1.0, vig, clamp(uDistort * 4.5 + 0.25, 0.0, 0.85));
+          outColor = vec4(col, 1.0);
+        }
+      `;
+
+      function compileShader(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
+      }
+
+      let prog = null;
+      let tex = null;
+      let uniforms = {};
+      if (gl) {
+        prog = gl.createProgram();
+        gl.attachShader(prog, compileShader(gl.VERTEX_SHADER, vsSource));
+        gl.attachShader(prog, compileShader(gl.FRAGMENT_SHADER, fsSource));
+        gl.linkProgram(prog);
+        gl.useProgram(prog);
+
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(
+          gl.ARRAY_BUFFER,
+          new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+          gl.STATIC_DRAW
+        );
+        const loc = gl.getAttribLocation(prog, 'aPos');
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+        tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+        uniforms = {
+          uTime: gl.getUniformLocation(prog, 'uTime'),
+          uDistort: gl.getUniformLocation(prog, 'uDistort'),
+          uChroma: gl.getUniformLocation(prog, 'uChroma'),
+          uNoise: gl.getUniformLocation(prog, 'uNoise'),
+          uScanline: gl.getUniformLocation(prog, 'uScanline'),
+        };
+      }
+
+      // Animation Director timing constants (ADDENDUM v1.8 §3):
+      // Breathing: 3.5s cycle | Blink: 100ms duration, random 2-6s interval | Tap bounce: 160ms
+      let elapsed = 0;
+      let nextBlinkAt = 1.8;
+      let blinkRemaining = 0;
+      let bounceTimer = 0;
+      let smudgeAlpha = 0;
+      let camTier = '480p';
+      let hosieryMode = 'sheer20d';
+
+      document.getElementById('camTier').addEventListener('change', (e) => {
+        camTier = e.target.value;
+        document.getElementById('recBadge').textContent =
+          camTier === 'off' ? 'ROOM CAM · RAW' : `● REC ${camTier.toUpperCase()} · GLSL SHADER`;
+      });
+      document.getElementById('hosieryMode').addEventListener('change', (e) => {
+        hosieryMode = e.target.value;
+      });
+
+      function triggerBoop() {
+        bounceTimer = 0.16;
+        smudgeAlpha = 0.75;
+      }
+      document.getElementById('boopBtn').addEventListener('click', triggerBoop);
+      glCanvas.addEventListener('pointerdown', triggerBoop);
+
+      function drawHairStripSway(ctx, baseX, baseY, t, side) {
+        // Horizontal slice strip-deformation (10 slices) for smooth organic hair follow-through
+        const slices = 10;
+        const totalH = 140;
+        const sliceH = totalH / slices;
+        for (let s = 0; s < slices; s++) {
+          const frac = s / slices;
+          const sway = Math.sin(t * 2.2 - frac * 2.1) * (frac * frac * 14) * side;
+          const w = (1 - frac * 0.62) * 26;
+          ctx.fillStyle = s % 2 === 0 ? '#d8ccf2' : '#cbbbe9';
+          ctx.beginPath();
+          ctx.roundRect(baseX + sway - w / 2, baseY + s * sliceH, w, sliceH + 2, 4);
+          ctx.fill();
+        }
+      }
+
+      function drawPuppet(dt) {
+        elapsed += dt;
+        if (elapsed >= nextBlinkAt) {
+          blinkRemaining = 0.1; // 100ms blink per Animation Director spec
+          nextBlinkAt = elapsed + 2 + Math.random() * 4;
+        }
+        if (blinkRemaining > 0) blinkRemaining = Math.max(0, blinkRemaining - dt);
+        if (bounceTimer > 0) bounceTimer = Math.max(0, bounceTimer - dt);
+        if (smudgeAlpha > 0) smudgeAlpha = Math.max(0, smudgeAlpha - dt * 0.35);
+
+        const breathPhase = Math.sin((elapsed * Math.PI * 2) / 3.5);
+        const bounceNorm = bounceTimer / 0.16;
+        const squashX = 1 + Math.sin(bounceNorm * Math.PI) * 0.06;
+        const squashY = (1 + breathPhase * 0.015) * (1 - Math.sin(bounceNorm * Math.PI) * 0.06);
+
+        pctx.clearRect(0, 0, W, H);
+        const bg = pctx.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, '#24143f');
+        bg.addColorStop(1, '#120920');
+        pctx.fillStyle = bg;
+        pctx.fillRect(0, 0, W, H);
+
+        pctx.save();
+        pctx.translate(W / 2, H * 0.92);
+        pctx.scale(squashX, squashY);
+
+        // Layer 1: Back Hair (phase-lagged sway)
+        drawHairStripSway(pctx, -46, -395, elapsed, -1);
+        drawHairStripSway(pctx, 46, -395, elapsed + 0.4, 1);
+
+        // Layer 2 & 3: Adult Mannequin Legs + Masked Hosiery Denier/Fishnet Layer
+        for (const sign of [-1, 1]) {
+          const lx = sign * 38;
+          // Upper thigh skin + skindentation cushion
+          pctx.fillStyle = '#ffe2d4';
+          pctx.strokeStyle = '#281538';
+          pctx.lineWidth = 3;
+          pctx.beginPath();
+          pctx.moveTo(lx - 26, -210);
+          pctx.quadraticCurveTo(lx - 30, -172, lx - 24, -145);
+          pctx.lineTo(lx + 24, -145);
+          pctx.quadraticCurveTo(lx + 30, -172, lx + 26, -210);
+          pctx.closePath();
+          pctx.fill();
+          pctx.stroke();
+
+          // Lower stockinged leg
+          pctx.save();
+          pctx.beginPath();
+          pctx.moveTo(lx - 24, -142);
+          pctx.quadraticCurveTo(lx - 26, -75, lx - 18, -8);
+          pctx.lineTo(lx + 18, -8);
+          pctx.quadraticCurveTo(lx + 26, -75, lx + 24, -142);
+          pctx.closePath();
+          pctx.clip();
+
+          if (hosieryMode === 'sheer20d') {
+            const g = pctx.createLinearGradient(lx - 26, 0, lx + 26, 0);
+            g.addColorStop(0, '#1a111b');
+            g.addColorStop(0.28, '#4b3342');
+            g.addColorStop(0.5, '#a8797d');
+            g.addColorStop(0.72, '#4b3342');
+            g.addColorStop(1, '#1a111b');
+            pctx.fillStyle = g;
+            pctx.fillRect(lx - 30, -150, 60, 150);
+            pctx.strokeStyle = 'rgba(235,210,230,0.45)';
+            pctx.lineWidth = 4;
+            pctx.beginPath();
+            pctx.moveTo(lx, -130);
+            pctx.lineTo(lx, -20);
+            pctx.stroke();
+          } else if (hosieryMode === 'pearl20d') {
+            const g = pctx.createLinearGradient(lx - 26, 0, lx + 26, 0);
+            g.addColorStop(0, '#b9a8c4');
+            g.addColorStop(0.5, '#ffd9ce');
+            g.addColorStop(1, '#b9a8c4');
+            pctx.fillStyle = g;
+            pctx.fillRect(lx - 30, -150, 60, 150);
+          } else if (hosieryMode === 'fishnet') {
+            pctx.fillStyle = '#ffdcc8';
+            pctx.fillRect(lx - 30, -150, 60, 150);
+            pctx.strokeStyle = '#1f1229';
+            pctx.lineWidth = 1.6;
+            for (let d = -200; d < 40; d += 12) {
+              pctx.beginPath();
+              pctx.moveTo(lx - 30, d);
+              pctx.lineTo(lx + 30, d + 48);
+              pctx.moveTo(lx + 30, d);
+              pctx.lineTo(lx - 30, d + 48);
+              pctx.stroke();
+            }
+          } else {
+            // Thrift striped cotton socks
+            for (let y = -150; y < 0; y += 14) {
+              pctx.fillStyle = Math.floor(Math.abs(y) / 14) % 2 === 0 ? '#ff7ad9' : '#f7effa';
+              pctx.fillRect(lx - 30, y, 60, 14);
+            }
+          }
+          pctx.restore();
+
+          // Lace stay-up band (skindentation seam)
+          pctx.fillStyle = '#221329';
+          pctx.fillRect(lx - 24, -148, 48, 10);
+        }
+
+        // Layer 4: Cozy Torso & Hoodie/Cardigan
+        pctx.fillStyle = '#43286e';
+        pctx.strokeStyle = '#ff85d8';
+        pctx.lineWidth = 3;
+        pctx.beginPath();
+        pctx.roundRect(-68, -335, 136, 135, 28);
+        pctx.fill();
+        pctx.stroke();
+
+        // Layer 5: Adult Head + Blinking Eyes + Blush Overlay
+        pctx.fillStyle = '#ffe4d6';
+        pctx.beginPath();
+        pctx.ellipse(0, -395, 42, 49, 0, 0, Math.PI * 2);
+        pctx.fill();
+        pctx.stroke();
+
+        // Blush
+        pctx.fillStyle = 'rgba(255, 105, 180, 0.42)';
+        pctx.beginPath();
+        pctx.ellipse(-22, -382, 9, 4.5, 0, 0, Math.PI * 2);
+        pctx.ellipse(22, -382, 9, 4.5, 0, 0, Math.PI * 2);
+        pctx.fill();
+
+        // Eyes (100ms blink)
+        if (blinkRemaining > 0) {
+          pctx.strokeStyle = '#2b163d';
+          pctx.lineWidth = 3;
+          pctx.beginPath();
+          pctx.moveTo(-22, -395);
+          pctx.lineTo(-8, -395);
+          pctx.moveTo(8, -395);
+          pctx.lineTo(22, -395);
+          pctx.stroke();
+        } else {
+          pctx.fillStyle = '#a855f7';
+          pctx.beginPath();
+          pctx.ellipse(-15, -396, 6, 8, 0, 0, Math.PI * 2);
+          pctx.ellipse(15, -396, 6, 8, 0, 0, Math.PI * 2);
+          pctx.fill();
+          pctx.fillStyle = '#fff';
+          pctx.beginPath();
+          pctx.arc(-17, -399, 2.2, 0, Math.PI * 2);
+          pctx.arc(13, -399, 2.2, 0, Math.PI * 2);
+          pctx.fill();
+        }
+
+        // Layer 6: Front side hair locks (strip-sheared)
+        drawHairStripSway(pctx, -38, -415, elapsed + 0.8, -0.7);
+        drawHairStripSway(pctx, 38, -415, elapsed + 1.1, 0.7);
+
+        pctx.restore();
+
+        // Layer 7: Cracked-lens & Lens BOOP Smudge Overlay (480p mode)
+        if (camTier === '480p') {
+          pctx.strokeStyle = 'rgba(220,245,255,0.5)';
+          pctx.lineWidth = 2;
+          pctx.beginPath();
+          pctx.moveTo(W * 0.8, 0);
+          pctx.lineTo(W * 0.87, H * 0.12);
+          pctx.lineTo(W, H * 0.16);
+          pctx.stroke();
+        }
+
+        if (smudgeAlpha > 0.01) {
+          const g = pctx.createRadialGradient(W / 2, H * 0.48, 8, W / 2, H * 0.48, 68);
+          g.addColorStop(0, `rgba(255,215,245,${(smudgeAlpha * 0.65).toFixed(2)})`);
+          g.addColorStop(1, 'rgba(180,235,255,0)');
+          pctx.fillStyle = g;
+          pctx.beginPath();
+          pctx.arc(W / 2, H * 0.48, 68, 0, Math.PI * 2);
+          pctx.fill();
+        }
+      }
+
+      let last = performance.now();
+      let frames = 0;
+      let fpsTimer = 0;
+
+      function frame(now) {
+        const dt = Math.min(0.1, (now - last) / 1000);
+        last = now;
+        drawPuppet(dt);
+
+        if (gl && prog) {
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, puppetCanvas);
+
+          const presets = {
+            '480p': { d: 0.16, c: 0.012, n: 0.075, s: 0.09 },
+            '720p': { d: 0.06, c: 0.004, n: 0.025, s: 0.03 },
+            '1080p': { d: 0.015, c: 0.001, n: 0.005, s: 0.0 },
+            off: { d: 0.0, c: 0.0, n: 0.0, s: 0.0 },
+          };
+          const p = presets[camTier];
+          gl.uniform1f(uniforms.uTime, elapsed);
+          gl.uniform1f(uniforms.uDistort, p.d);
+          gl.uniform1f(uniforms.uChroma, p.c);
+          gl.uniform1f(uniforms.uNoise, p.n);
+          gl.uniform1f(uniforms.uScanline, p.s);
+          gl.drawArrays(gl.TRIANGLES, 0, 6);
+        }
+
+        frames++;
+        fpsTimer += dt;
+        if (fpsTimer >= 0.5) {
+          document.getElementById('fpsLabel').textContent = `${Math.round(frames / fpsTimer)} FPS`;
+          frames = 0;
+          fpsTimer = 0;
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>

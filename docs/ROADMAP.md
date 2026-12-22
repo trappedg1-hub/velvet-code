@@ -11,13 +11,13 @@
   - [x] Asset manifest schema + `/tools/check-assets.mjs` gate
   - [x] Playable bilingual (RU/EN) placeholder game shell (18+ gate, Room Cam / Webcam POV toggle, procedural silhouette, Boss Key)
 
-- [ ] **Phase 0.5 — Open-Source & Content-Generation Research (`ADDENDUM v1.3`)** *(Next — 1 focused session, zero heroine art)*
-  - [ ] Research topics `D1–D10` with license/size/activity matrix (`/docs/RESEARCH.md`)
-  - [ ] Arena consistency workflow & 5-toe/adult verification checklist (`/docs/consistency_playbook.md`)
-  - [ ] Starter tested prompt structure library (`/assets_source/prompts/library.md`)
-  - [ ] Finalize stack choices (`/docs/TECH_DECISIONS.md`, `/docs/THIRD_PARTY.md`)
-  - [ ] PoC 1: Chroma-key → trimmed transparent WebP script on synthetic test image (`/tools` or `/prototypes`)
-  - [ ] PoC 2: Layered 2D puppet demo (breathing, blink, hair sway + cheap 480p webcam filter) (`/prototypes`)
+- [x] **Phase 0.5 — Open-Source & Content-Generation Research (`ADDENDUM v1.3`)** *(Completed 2026-12-22 — awaiting OK for Phase 1A)*
+  - [x] Research topics `D1–D10` with license/size/activity matrix (`/docs/RESEARCH.md`)
+  - [x] Arena consistency workflow & 5-toe/adult verification checklist (`/docs/consistency_playbook.md`)
+  - [x] Starter tested prompt structure library (`/assets_source/prompts/library.md`)
+  - [x] Finalize stack choices (`/docs/TECH_DECISIONS.md`, `/docs/THIRD_PARTY.md`)
+  - [x] PoC 1: Chroma-key → trimmed transparent WebP script on synthetic test image (`/tools/chroma-cutout.mjs` + `/prototypes/poc-a-chroma`)
+  - [x] PoC 2: Layered 2D puppet demo (breathing, blink, hair sway + cheap 480p webcam filter) (`/prototypes/puppet-webcam-poc.html`)
   - [ ] **GATE**: User `"OK"` on research findings & stack before Phase 1A
 
 - [ ] **Phase 1A — Heroine Concepts (`ADDENDUM v1.1` + `v1.2`)** *(1 session)*
