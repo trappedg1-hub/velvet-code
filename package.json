@@ -1,0 +1,27 @@
+{
+  "name": "live-blush",
+  "version": "0.0.1-p0",
+  "private": true,
+  "description": "LIVE BLUSH (18+) — Grounded anime/manhwa streamer idle clicker (StreamNest)",
+  "type": "module",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check:assets": "node tools/check-assets.mjs",
+    "cutout:demo": "node tools/chroma-cutout.mjs --demo",
+    "prompt:fabric": "node tools/fabric-prompt-helper.mjs",
+    "verify": "npm run typecheck && npm test && npm run check:assets && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "sharp": "^0.35.6",
+    "typescript": "^5.7.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

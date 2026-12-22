@@ -1,44 +1,47 @@
-# VELVET CODE
+# LIVE BLUSH *(working title)*
 
-**18+** Взрослая визуальная новелла/игра в стиле реальной манхвы и хентай-аниме.
-Репозиторий содержит спрайты и промпты откровенного содержания. Не для несовершеннолетних.
+> **18+ Adult Audience Disclaimer**: Fictional characters only. Every character depicted or referenced in this game is a consenting adult (23+ years old). Content is comedic anime/manhwa ecchi & suggestive fan-service — strictly non-explicit.
 
-## Что здесь есть
+Browser-based mobile-first (`9:16` portrait + desktop two-panel) idle/clicker game built with **TypeScript + Vite**.
 
-| | |
-|---|---|
-| **7 героинь** | selena 178 · mika 170 · yuna 158 · reika 172 · nova 166 · sora 154 · irene 174 см |
-| **Спрайты** | `assets/sprite/m_*.webp`, прозрачный фон, истинный масштаб, якоря скелета в `manifest.json` |
-| **Канон** | `canon/source/style-v12.json` — 46 утверждённых элементов стиля, архив v5…v11 |
-| **Прототип** | `prototype/index.html` — вертикальный срез в одном файле, 0 внешних запросов, гейт 18+ |
-| **Пайплайн** | `tools/` — форж промптов, ткань как физика, стопа, смелость, негатив, ремонт артефактов |
-| **Арена** | `automation/arena_loop.py` поверх `vendor/arena-skill` — турниры вариантов с судейством |
+## Current Phase: **Phase 0 (Scaffold, CI & Playable Placeholder Shell)**
+- Consolidated specs in [`/docs/MASTER_BRIEF.md`](docs/MASTER_BRIEF.md) + Addendums [`v1.1`](docs/ADDENDUM_v1.1.md), [`v1.2`](docs/ADDENDUM_v1.2.md), [`v1.3`](docs/ADDENDUM_v1.3.md).
+- Verified sandbox & image-generation audit in [`/docs/CAPABILITY_AUDIT.md`](docs/CAPABILITY_AUDIT.md).
+- Playable placeholder shell with **18+ Age Gate**, **RU / EN** localization, **Room Cam / Webcam POV (480p)** toggle + **Lens Poke (`BOOP!`)**, procedural 60fps adult silhouette placeholder (zero AI heroine art generated prior to Phase 1A approval), **Foot Content ON/OFF** toggle, **Streamer-Safe Blur**, and **Boss Key (`Esc`)**.
 
-## Гейты
+## Quick Start
 
 ```bash
-pip install pytest pillow numpy opencv-python-headless
-make test          # 103 passed
-make canon-check   # канон не расходится с данными
-make qa            # спрайты 22/22 + рендеры 29/29
-make slice         # якоря скелета + пересборка prototype/index.html
+# Install dependencies
+npm install
+
+# Start development server (binds to 0.0.0.0:5173)
+npm run dev
+
+# Run full verification suite (typecheck + Vitest + asset/i18n gates + production build)
+npm run verify
+
+# Preview static production build
+npm run preview
 ```
 
-## Как читать проект
+## Project Structure
 
-Порядок для человека и для агента одинаковый:
+```text
+/src
+  /core        Store, game loop, versioned save shell, asset manifest resolver
+  /economy     Big-number formatter, exponential upgrade cost math, click/idle formulas
+  /i18n        Bilingual RU + EN JSON dictionaries & typed translator (zero hardcoded UI strings)
+  /scenes      60fps Canvas 2D stage renderer (procedural placeholder silhouette + Webcam POV filter)
+  /systems     Narrative meters (Shyness, Thrill, Ban Risk, Foot Appeal) & sample StreamNest chat
+  /ui          18+ Age Gate, Stream HUD, Camera toggle, Meta-goal bar, Tabs, Boss Key
+  /vfx         Floating comic numbers (+$, DOKI!, BOOP!), heart/sparkle particles, lens smudges
+/public/assets Static optimized assets (`img/`, `audio/`, `fonts/`, `asset_manifest.json`)
+/assets_source Canon reference sheets (`canon/`), prompt library (`prompts/`), raw outputs (`raw/` gitignored)
+/docs          Master brief, addendums, capability audit, roadmap, changelog, third-party & credits
+/tools         Asset manifest, file-size budget (<250 KB/sprite, <3 MB initial), and i18n parity checks
+/tests         Vitest unit test suites
+```
 
-1. **`MEMORY.md`** — что уже знаем: состояние и числа, журнал заходов, внешние источники, тупики.
-2. **`HANDOFF.md`** — что делать: утверждено/отклонено, инструменты, очередь работ.
-3. **`AGENTS.md`** — правила работы: гейты, формат отчёта, границы.
-4. **`TRANSFER.md`** — как передать проект дальше.
-
-Режим работы — **mature**; green — витрина и гейт 18+. Возраст персонажей подтверждён,
-правило 18+ проверяется в CI.
-
-## Чего в репозитории нет
-
-`assets/raw/` (промежуточные кадры на хромакее), `review/*.html` (отчёты на утверждение),
-`.arena/`, кэши. Всё восстанавливается: промпты каста — `assets/prompts/renders_v11.jsonl`,
-спрайт из кадра — `make repair && python3 tools/pipeline_sprites.py --name m_selena`,
-отчёт — `python3 automation/review.py`.
+## Deployment (GitHub Pages)
+Pushes to `main` automatically run `.github/workflows/ci-pages.yml` and publish `./dist` to **GitHub Pages** (ensure *Settings → Pages → Source* is set to **GitHub Actions**).

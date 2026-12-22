@@ -1,0 +1,124 @@
+{
+  "app": {
+    "title": "LIVE BLUSH",
+    "platform": "StreamNest",
+    "phaseBadge": "PHASE 1B · CANON LOCKED",
+    "canonPending": "REINA MORIMOTO · 23 · BEGINNER STREAMER — Canon & style locked in Phase 1B; Phase 1C canon art in progress"
+  },
+  "ageGate": {
+    "badge": "18+ ADULTS ONLY",
+    "title": "Welcome to LIVE BLUSH on StreamNest",
+    "disclaimer": "This browser game is intended strictly for adults (18+). All characters depicted or referenced—including the 23-year-old streamer protagonist and all chat viewers—are fictional consenting adults. Content features comedic anime/manhwa ecchi & suggestive fan-service (non-explicit).",
+    "checkbox": "I confirm that I am 18 years of age or older and consent to view adult suggestive comedic content.",
+    "enterBtn": "Enter StreamNest (18+)"
+  },
+  "hud": {
+    "coins": "Donations",
+    "subs": "Subs",
+    "viewers": "Viewers",
+    "hype": "Hype",
+    "hypeActive": "HYPE x3!",
+    "perSec": "{val}/s",
+    "metaGoalTitle": "Goal: Rent This Month",
+    "metaGoalSub": "Tiny Studio Flat · Due Soon",
+    "bossKeyBtn": "Boss Key [Esc]",
+    "safeBlurOn": "Safe Blur: ON",
+    "safeBlurOff": "Safe Blur: OFF"
+  },
+  "camera": {
+    "room": "ROOM CAM",
+    "pov": "WEBCAM POV (480p)",
+    "live": "LIVE",
+    "rec": "REC 480p · CRACKED LENS",
+    "tapHintRoom": "Tap stream to earn donations & Hype!",
+    "tapHintPov": "Tap lens to BOOP the 480p webcam!",
+    "boopBtn": "Lens Boop!"
+  },
+  "meters": {
+    "shyness": "Shyness",
+    "thrill": "Thrill",
+    "banRisk": "Ban Risk",
+    "footAppeal": "Foot Appeal"
+  },
+  "heroine": {
+    "stageLabel": "Stage 1 · Rookie Streamer (Age 23)",
+    "placeholderTag": "SILHOUETTE PLACEHOLDER",
+    "placeholderSub": "Silhouette placeholder until Phase 1C canon sprites ship",
+    "bubbleIdle": "U-um… can anyone hear me over my laptop fans?!",
+    "bubbleTap": "Eep! A donation?! T-thank you!!",
+    "bubbleHype": "W-wait, why are there so many hearts in chat?!",
+    "bubblePovFinger": "I'm just adjusting the cracked lens, stop laughing!",
+    "bubblePovFoot": "H-hey! My cozy sock slipped into the webcam frame—don't clip that!"
+  },
+  "vfx": {
+    "doki": "DOKI DOKI!",
+    "boop": "BOOP!",
+    "superChat": "TOE-TAL SUPER CHAT!"
+  },
+  "chat": {
+    "header": "StreamNest Chat",
+    "line1": "First stream hype!! Laptop fan sounds like a jet engine lol",
+    "line2": "Welcome to StreamNest! Desk lamp lighting goes hard",
+    "line3": "Mod check: keep it chill & wholesome everyone!",
+    "line4": "Wait is there a crack in the top corner of the webcam?",
+    "lineFoot1": "Impeccable cozy striped sock game, 10/10 StreamNest debut!",
+    "lineFoot2": "Accidental lens boop!! Here's $5 for the sock fund~"
+  },
+  "tabs": {
+    "stream": "Stream",
+    "upgrades": "Upgrades",
+    "wardrobe": "Wardrobe",
+    "story": "Story",
+    "gallery": "Gallery",
+    "settings": "Settings"
+  },
+  "upgrades": {
+    "header": "Budget Starter Gear (Phase 0 Preview)",
+    "buy": "Buy",
+    "lvl": "Lv.{lvl}",
+    "u_duct_mic": {
+      "name": "Duct-Tape the Mic Cable",
+      "desc": "+$1 per tap · Stops the static buzz"
+    },
+    "u_desk_lamp": {
+      "name": "Warm Bulb for Desk Lamp",
+      "desc": "+1 Paid Sub ($0.50/s passive)"
+    },
+    "u_cozy_socks": {
+      "name": "Thrift Striped Cozy Socks",
+      "desc": "+5 Foot Appeal · +$1 Lens Boop bonus"
+    }
+  },
+  "placeholders": {
+    "wardrobeTitle": "Wardrobe & Legwear Collection",
+    "wardrobeBody": "Unlocks in Phases 1C–4: Thrift hoodies, casual homewear, handmade cosplay, and collectible socks/stockings.",
+    "storyTitle": "Webtoon Story Cutscenes",
+    "storyBody": "Vertical-scroll manhwa panels across 5 stages (Rookie → Unleashed Flip) arrive in Phases 3–4.",
+    "galleryTitle": "Screenshot-Safe Gallery",
+    "galleryBody": "Unlocked outfits × poses × cutscenes will appear here once Phase 1 Canon art is approved."
+  },
+  "settings": {
+    "header": "Stream & Safety Settings",
+    "language": "Language / Язык",
+    "footContent": "Foot & Lens-Boop Content",
+    "streamerSafe": "Streamer-Safe Mode (Blur Heroine)",
+    "reduceMotion": "Reduce Screen Shake & Motion",
+    "on": "ON",
+    "off": "OFF",
+    "resetSave": "Reset Phase 0 Demo Save"
+  },
+  "bossKey": {
+    "title": "Q4 Operating Expense Reconciliation — Sheet1.xlsx",
+    "exitHint": "Press [Esc] or click 'Return' in top-right to resume",
+    "returnBtn": "Return",
+    "colCategory": "Cost Center",
+    "colBudget": "Planned (USD)",
+    "colActual": "Actual (USD)",
+    "colStatus": "Variance",
+    "row1": "Cloud CDN Bandwidth",
+    "row2": "Office Supplies & Stationery",
+    "row3": "Regional Logistics Audit",
+    "row4": "Software Maintenance Licenses",
+    "ok": "Within Target"
+  }
+}
