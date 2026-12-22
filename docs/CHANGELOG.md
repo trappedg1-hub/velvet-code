@@ -6,7 +6,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [0.0.3-p1b] - 2026-12-22 — Phase 1A Heroine Lock + Phase 1B Style Canon (Reina "ReiVolt")
 
 ### Approved
-- **Candidate C — Reina "ReiVolt" Morimoto approved** as the heroine (23, adult, tall curvy gap-moe beauty). User note **"I'm a DJ"** folded into canon: bedroom-DJ identity, fictional `Beatmix BM-2` two-deck controller, vinyl crate, taped foam acoustic panels, whisper-under-the-thin-wall comedy engine.
+- **Candidate C — Reina "ReiVolt" Morimoto approved** as the heroine (23, adult, tall curvy gap-moe beauty): a **broke beginner late-night streamer** — cracked laptop, `480p` clip-on webcam, budget USB mic on a taped boom, one ring light, noodle cup, thin-wall whisper comedy.
+- **Canon correction (user: "Она стример не диджей")**: an earlier draft made her a bedroom DJ. All DJ language, props, jargon, mechanics and colours were removed from the bible, voice bible, colour script, backlog and UI copy; the Webcam POV test was **regenerated** with a streamer desk and no turntables/controllers.
 
 ### Added
 - `/docs/character_bible.md` — **locked** `STYLE PREFIX` (Korean webtoon/manhwa + bold-contour hybrid), verbatim `IDENTITY BLOCK`, `S1_CANON` outfit, expression/pose discipline, 7-step prompt assembly order, do/never rules, asset naming + manifest convention.
@@ -21,8 +22,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - 480p POV proof: `480×640`, `53.7 KB` WebP.
 
 ### Changed
-- `docs/character_candidates.md` — Candidate C rewritten around bedroom DJing; approval recorded; Phase 1A identity wording marked superseded by the bible.
-- `src/i18n/en.json` + `src/i18n/ru.json` — phase badge → `PHASE 1B · CANON LOCKED`, canon footer → Reina's canon/DJ line, placeholder subtitle updated.
+- `docs/character_candidates.md` — Candidate C rewritten as a beginner streamer; approval + correction recorded; Phase 1A identity wording marked superseded by the bible.
+- `src/i18n/en.json` + `src/i18n/ru.json` — phase badge → `PHASE 1B · CANON LOCKED`, canon footer → Reina's canon line (`BEGINNER STREAMER` / `НАЧИНАЮЩИЙ СТРИМЕР`), placeholder subtitle updated.
 
 ## [0.0.2-p0.5] - 2026-12-22 — Phase 0.5: Open-Source Research, Stack Lock & 2 Technical PoCs
 ### Added

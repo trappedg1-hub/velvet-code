@@ -6,8 +6,9 @@
 - **Art Director**: pure painterly VN (Direction C) is gorgeous but its soft painted edges dissolve at 64 px; the winning recipe is Korean-webtoon skin rendering **plus** classic-TV bold outer contour. Bold contour is not a "cheap" choice, it is a *readability* choice.
 - **Technical Artist**: all three keyed cleanly at `q86` in `65–76 KB`; silver-lilac hair is the harshest despill test in the palette and still shows no fringe. Reuse the same `padding: 6` + `250 KB` cap for canon sprites.
 - **Compliance Officer**: the first webcam POV test slipped a real laptop logo past the prompt. Fixed at the source, not with a blur — regenerate with `completely brand-free, no logos`, and add that phrase to the default POV prompt block from now on. *(Caught before delivery; logged in `COMPLIANCE_CHECKLIST.md`.)*
-- **Narrative Director**: the user's "I'm a DJ" note is a gift — the controller gives her a permanent silhouette prop, a physical fluster tell (slapping the fader), a ready-made upgrade tree, and a non-coercive comedy engine (thin walls vs. bass). Folded into `character_bible.md`, `voice_bible.md`, and the P3–P4 backlog.
-- **Game Director**: `Track Drop` (rhythm dare) and the `Request Hour` vibe vote are the strongest DJ hooks; queued as P3–P4 features, not scope creep into P1C.
+- **Narrative Director**: I over-read the user's *"I'm a DJ"* as a character brief and built a bedroom-DJ canon around it. The user's correction — **"Она стример не диджей"** — is now applied everywhere: no turntables, no music career. The **streamer desk** (cracked laptop, `480p` clip-on cam, taped boom mic, ring light, noodle cup) does the same jobs the controller did: silhouette prop, fluster tell, upgrade tree, thin-wall comedy.
+- **Lesson logged**: a first-person note about the *user* is not automatically a note about the *character*. When in doubt, ask one line — it is cheaper than regenerating art and canon docs.
+- **Game Director**: `Clip It` (reaction-window dare) and `Chat Picks The Angle` are the strongest streamer hooks; queued as P3–P4 features, not scope creep into P1C.
 
 ## 2026-12-22 — Phase 0.5 Research & Technical PoCs
 - **Technical Artist (`tools/chroma-cutout.mjs`)**:

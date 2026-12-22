@@ -23,7 +23,7 @@
 - [x] **Phase 1A — Heroine Concepts (`ADDENDUM v1.1` + `v1.2`)** *(completed 2026-12-22)*
   - [x] Propose 3 distinct grounded 23-year-old beginner streamer candidates (`/docs/character_candidates.md`)
   - [x] Generate 1 full-body front per candidate (hoodie, chroma-green) + comparison
-  - [x] **GATE**: User approved **Reina "ReiVolt" Morimoto** + note `"I'm a DJ"` → bedroom-DJ canon
+  - [x] **GATE**: User approved **Reina "ReiVolt" Morimoto** (broke beginner late-night streamer)
 
 - [x] **Phase 1B — Art Style Lock (`ADDENDUM v1.1`)** *(completed 2026-12-22)*
   - [x] Define & test 3 anime/manhwa style directions on Reina + 480p webcam POV test (`prototypes/p1b-style/p1b_style_and_pov_sheet.png`)

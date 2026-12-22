@@ -71,36 +71,36 @@ Yuna Takahashi, 23-year-old adult woman with mature facial structure and plush c
 ---
 
 ## Candidate C — Reina "ReiVolt" Morimoto (`StreamNest: @ReiVolt`) — **APPROVED (Phase 1B canon)**
-*Archetype: The Broke Convenience-Store Clerk by Day · **Bedroom DJ** by Night · Cool-Outside / Pudding-Inside ("Gap-Moe") Beauty*
+*Archetype: The Broke Convenience-Store Clerk by Day · **Beginner Late-Night Streamer** by Night · Cool-Outside / Pudding-Inside ("Gap-Moe") Beauty*
 
 > **Canon lock**: `LOCKED` in [`/docs/character_bible.md`](character_bible.md). Style direction **B (Korean webtoon/manhwa) hybridized with A's bold contour discipline**.
-> **User note (`I'm a DJ`) applied**: her whole identity, room, prop and comedy engine are built around bedroom DJing — the controller, the vinyl crate, the foam panels, the neighbour wall, the cue-move with one earcup back.
+> **Correction applied (user: "Она стример не диджей")**: she is a **streamer**, full stop — no DJ booth, no turntables, no music career. Her stage is a beginner desk: cracked laptop, `480p` clip-on webcam, budget USB mic on a duct-taped boom, one ring light, a noodle cup, sticky notes on the wall.
 
 ### 1. Grounded 3-Line Backstory (`ADDENDUM v1.1 §B`)
-Reina (23) works evening convenience-store shifts to pay rent on a tiny corner room in an old low-rise, and spends every remaining won on a secondhand two-deck USB controller she bought on impulse. She mixes at 1 a.m. with the volume just under the neighbour's tap-the-wall threshold, foam panels taped crooked on the plaster. With sharp *tsurime* eyes and statuesque curves, newcomers assume she's an icy untouchable beauty—until one compliment turns her into a stammering, blushing disaster. That gap between her cool face and zero immunity to praise becomes StreamNest gold.
+Reina (23) works evening convenience-store shifts to pay rent on a tiny corner room in an old low-rise, and streams late at night from a fold-out desk she mostly cleared of instant-noodle cups. Her whole setup is secondhand: a cracked laptop, a `480p` clip-on webcam, and a budget mic on a boom arm held together with tape. With sharp *tsurime* eyes and statuesque curves, newcomers assume she's an icy untouchable beauty—until one compliment turns her into a stammering, blushing disaster. That gap between her cool face and zero immunity to praise becomes StreamNest gold.
 
 ### 2. Five-Stage Personality & Acting Arc
 - **S1 (Rookie)**: Hisses at the wall, fumbles her first stream, whisper-shouts at chat (`"Quiet, the walls are cardboard—and stop zooming in!"` / `"Тише, у меня стены картонные — и хватит зумить!"`).
-- **S2 (Tempted)**: Crosses arms/legs defensively while accepting dares `"purely as a scientific bet on the BPM"`, blushing to her ears, hands hovering over the fader for courage.
-- **S3 (Fan-Service)**: Discovers the cue-move: one earcup tilted back, head tilted down, slow smirk — donations spike, she pretends not to notice.
-- **S4 (Tease Queen)**: Sultry, poised, teasingly dominant mic work; drops a track on the perfect beat then looks straight into the 480p lens.
-- **S5 (Unleashed — The Flip)**: Full gap-moe inversion: she headlines her own room, props her berry-striped socked feet up by the mixer, and bosses chat around (`"You begged for this set—don't look away now~"` / `"Вы сами просили этот сет — не отводите взгляд~"`).
+- **S2 (Tempted)**: Crosses arms/legs defensively while accepting dares `"purely as a bet on my upload speed"`, blushing to her ears, hiding behind the noodle cup.
+- **S3 (Fan-Service)**: Discovers the lean-in: one earcup pushed back, head tilted down, slow smirk into the `480p` lens — donations spike, she pretends not to notice.
+- **S4 (Tease Queen)**: Sultry, poised, teasingly dominant mic work; pauses mid-sentence until chat begs, then continues like nothing happened.
+- **S5 (Unleashed — The Flip)**: Full gap-moe inversion: she owns the whole channel, props her berry-striped socked feet up on the desk edge next to the mic, and bosses chat around (`"You begged for this stream—don't look away now~"` / `"Вы сами просили этот стрим — не отводите взгляд~"`).
 
 ### 3. Color Palette & Silhouette
 - **Hair**: Silky Silver-Lilac (`#DCD3F2` base, `#F6F2FF` gloss, `#9B8EC4` shadow) — long hair with **asymmetric high left side-ponytail** pinned by a **bold black X-clip**
 - **Eyes**: Upturned Crimson-Berry *Tsurime* Eyes (`#E03E7A` / `#FF85B3`)
 - **Skin & Blush**: Fair Ivory-Peach (`#FFE5DB`) + Deep Berry-Rose Blush (`#FF6B9D`), small beauty mark on left collarbone hollow
-- **Signature Props**: Matte black cat-ear **DJ** headset (`#231B30` with neon-pink inner ear trim `#FF5CC8`) + black X hair clip + fictional `Beatmix BM-2` two-deck USB controller with cyan LED pads
+- **Signature Props**: Matte black cat-ear gaming headset (`#231B30` with neon-pink inner ear trim `#FF5CC8`) + black X hair clip + the beginner streamer desk (cracked laptop, `480p` clip-on webcam, taped boom mic, ring light, noodle cup)
 
 ### 4. Verbatim Identity Block (For All Prompts)
 > **Superseded**: the canonical, production-locked version lives in [`/docs/character_bible.md §2`](character_bible.md). Phase 1A wording below is kept for the record only.
 
 ```text
-Reina Morimoto, 23-year-old adult woman with mature facial structure and tall curvy adult feminine proportions, long silky silver-lilac hair styled with a high side ponytail on the viewer-right secured by a bold black X-shaped hair clip, sharp upturned crimson-berry eyes, small beauty mark near her left collarbone, fair ivory-peach skin with rosy blush, wearing a matte black cat-ear DJ headset with neon-pink inner accents
+Reina Morimoto, 23-year-old adult woman with mature facial structure and tall curvy adult feminine proportions, long silky silver-lilac hair styled with a high side ponytail on the viewer-right secured by a bold black X-shaped hair clip, sharp upturned crimson-berry eyes, small beauty mark near her left collarbone, fair ivory-peach skin with rosy blush, wearing a matte black cat-ear gaming headset with neon-pink inner accents
 ```
 
 ### 5. Consistency Rationale (1 Line)
-> Silver-lilac hair + asymmetric viewer-right side-ponytail + black X-clip + black cat-ear DJ headset + crimson upturned eyes align cleanly with classic anime visual priors while creating maximum `angular-cool vs. soft-blush` acting range — and the DJ controller gives her a permanent silhouette anchor and comedy prop.
+> Silver-lilac hair + asymmetric viewer-right side-ponytail + black X-clip + black cat-ear gaming headset + crimson upturned eyes align cleanly with classic anime visual priors while creating maximum `angular-cool vs. soft-blush` acting range — and the streamer desk gives her a permanent silhouette anchor and comedy prop.
 
 ---
 
@@ -118,7 +118,7 @@ Reina Morimoto, 23-year-old adult woman with mature facial structure and tall cu
 
 ## Phase 1A Result — User Decision
 
-> **APPROVED: Candidate C — Reina "ReiVolt" Morimoto**, with the user's note **"I'm a DJ"** folded into canon (bedroom DJ identity, `Beatmix BM-2` controller prop, vinyl crate, foam panels, whisper-under-the-neighbour comedy engine).
+> **APPROVED: Candidate C — Reina "ReiVolt" Morimoto.** Canon corrected per user: **she is a streamer, not a DJ** — no turntables, no music career; her identity is a broke beginner late-night streamer with a `480p` webcam and a duct-taped mic boom.
 >
 > Phase 1B delivered 3 style directions + 1 Webcam POV test:
 > `prototypes/p1b-style/p1b_style_and_pov_sheet.png`

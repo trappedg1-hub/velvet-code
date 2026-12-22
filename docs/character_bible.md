@@ -18,12 +18,12 @@
 | **StreamNest handle** | `@ReiVolt` |
 | **Age** | **23** (adult; stated explicitly in `lore`, HUD age badge, and every single image prompt) |
 | **Height / build** | 168 cm; tall, curvy adult hourglass; long legs; **mature adult proportions (≈1:7 head-to-body)** |
-| **Occupation** | Evening convenience-store clerk (part-time) |
-| **True passion** | **Bedroom DJ** — secondhand two-deck USB controller, crate of inherited vinyl, cheap foam acoustic panels taped to the wall |
-| **Living situation** | Tiny rented corner room in an old low-rise; grumpy neighbour shares a thin wall |
+| **Occupation** | Evening convenience-store clerk (part-time). **Streaming is the side hustle, not a music career.** |
+| **Setup** | Beginner streamer desk in the corner of a rented room: cracked secondhand laptop, `480p` clip-on webcam, budget USB mic on a scissor boom, one ring light, instant-noodle cup, tangled cables, sticky notes on the wall |
+| **Living situation** | Tiny rented corner room in an old low-rise; grumpy neighbour shares a thin wall — she streams late and talks quietly |
 | **Archetype** | Cool-outside / pudding-inside **gap-moe** — sharp *tsurime* beauty who turns into a stammering blush puddle the second chat compliments her |
-| **Why she streams** | Store wages barely cover rent + the controller she bought on impulse; streaming mixes is the only way to fund her music habit and finally be heard by someone |
-| **Comedy engine** | She must stay quiet for the neighbour while her mix peaks → whisper-shouting, explosive blushing, delicious humiliation at her own knockout |
+| **Why she streams** | Store wages barely cover rent; she wants to be *seen* and *talked to* after midnight, and the tips are a comedic budget lever, never a coercion |
+| **Comedy engine** | She must whisper for the neighbour while chat spams increasingly unhinged dares → whisper-shouting, explosive blushing, delicious self-inflicted humiliation at her own knockout |
 | **Agency rule** | She sets every dare tier, every outfit, and every boundary. Chat never coerces. Donations are *her* budget lever, comedy-framed. |
 
 ---
@@ -31,7 +31,7 @@
 ## 2. `IDENTITY BLOCK` (verbatim — paste into every prompt, never paraphrase)
 
 ```text
-Reina Morimoto, 23-year-old adult woman, mature adult facial structure with tall curvy adult hourglass proportions, long silky silver-lilac hair (#DCD3F2) in a high side ponytail on the viewer-right secured by a bold black X-shaped hair clip, sharp upturned crimson-berry tsurime eyes (#E03E7A), small beauty mark above the left collarbone, fair ivory-peach skin (#FFE5DB) with rosy blush (#FF6B9D), matte black cat-ear DJ headset with neon-pink inner ear trim (#FF5CC8)
+Reina Morimoto, 23-year-old adult woman, mature adult facial structure with tall curvy adult hourglass proportions, long silky silver-lilac hair (#DCD3F2) in a high side ponytail on the viewer-right secured by a bold black X-shaped hair clip, sharp upturned crimson-berry tsurime eyes (#E03E7A), small beauty mark above the left collarbone, fair ivory-peach skin (#FFE5DB) with rosy blush (#FF6B9D), matte black cat-ear gaming headset with neon-pink inner ear trim (#FF5CC8)
 ```
 
 > **Non-negotiables inside the block**: age `23`, `adult` twice, `mature adult facial structure`, `curvy adult proportions`, side ponytail **on the viewer-right**, black **X** clip, **beauty mark above left collarbone**, **cat-ear** headset with **pink inner trim**. Losing any of the five bracketed anchors breaks consistency.
@@ -74,7 +74,7 @@ premium modern Korean webtoon and manhwa anime illustration, delicate variable-w
 - Oversized secondhand pastel-lavender zip hoodie (`#D8CBF0`), **slipped off one shoulder**, half-zipped over a fitted heather-berry ribbed tank (`#9B5C72`).
 - Dark-plum home lounge shorts (`#3A2B44`).
 - Berry-and-cream striped cotton crew socks (`#C77E9A` / `#F4ECE6`), relaxed cuff with a soft indentation ring at the ankle.
-- Cat-ear headset worn properly in Room Cam; **one earcup tilted back behind the ear** when she is cueing a track (Webcam POV / DJ beats).
+- Cat-ear headset worn properly in Room Cam; **one earcup pushed back behind the ear** when she leans in for a whisper to chat (Webcam POV).
 - **Barefoot is Phase 1C+ only**, and socks always come first (`ADDENDUM v1.2`).
 
 **Fabric behaviour**: hoodie fleece = heavy matte drape folds anchored at shoulders/elbows (`FABRIC_AND_HOSIERY_RESEARCH.md` §Fold Taxonomy); ribbed tank = vertical tension ribs that thin across the bust and gather at the hem; cotton sock = soft cuff compression ring, no glossy sheen.
@@ -86,9 +86,9 @@ premium modern Korean webtoon and manhwa anime illustration, delicate variable-w
 - **Eyes**: *tsurime* — outer corner lifted, upper lid weighted. Under fluster the lid relaxes toward *jitome*. Never round/childlike (`Section 1`).
 - **Brows**: thin, sharply angled; one brow cocked is her signature smug beat.
 - **Mouth**: small fanged smirk; the "wobble" (lip pressed, corners down) is her flustered tell.
-- **Hands**: five fingers, always; grab beats anchor on the fader, the headphone cup, or the hoodie drawstring.
+- **Hands**: five fingers, always; grab beats anchor on the headphone cup, the mic boom, the noodle cup, or the hoodie drawstring.
 - **Feet**: five toes, articulated metatarsal arch, sock seams aligned to the toe box (`ADDENDUM v1.2`). Foot content gated by the in-game `Foot content ON/OFF` toggle.
-- **Prop**: the DJ controller is always present in Room Cam as her silhouette anchor and comedy prop (she slaps a fader when flustered).
+- **Props**: the desk is her stage — mic on its boom, ring light, cracked laptop, and the ever-present noodle cup. She hides behind the cup or grabs the boom when flustered.
 
 ---
 
@@ -109,13 +109,13 @@ premium modern Korean webtoon and manhwa anime illustration, delicate variable-w
 **DO**
 - Keep the violet-pink-cyan triad; it carries the "StreamNest night" brand.
 - Keep the `X` clip and cat ears readable at every crop.
-- Give her a reason to lean in: mic proximity, fader touch, headphone adjustment.
-- Let the room tell the money story (secondhand gear, foam panels, vinyl crate).
+- Give her a reason to lean in: mic proximity, headphone adjustment, reading chat over her own shoulder.
+- Let the room tell the money story (secondhand gear, duct-taped boom arm, one ring light, instant noodles).
 
 **NEVER**
 - No school uniforms, school settings, or childlike styling (`Section 1` veto).
 - No explicit anatomy, no sex acts, no fluids; nudity implied only.
-- No third-party character likeness, no real brand logos (gear is fictional: `Beatmix BM-2` controller, `VoltWave` headphones).
+- No third-party character likeness, no real brand logos (gear is fictional: `NuvoCam 480` webcam, `WispMic` USB mic, `VoltWave` cat-ear headset).
 - Do not re-generate blush/sweat/breath per level — those are shader/runtime layers.
 - Do not dump the raw 3 MB generations into the bundle; only keyed, trimmed `<=250 KB` WebP ships.
 

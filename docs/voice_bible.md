@@ -17,13 +17,13 @@
 | **Timbre signifiers** | Slight rasp at the edge of loud lines; audible smirk; breath catch before a tease |
 | **Default posture in voice** | Half-confident, always about 12% away from a voice crack |
 | **Signature sound** | A short frustrated exhale through the nose (`"hff—"`) right before giving in |
-| **Reference feel** (not a likeness) | Night-radio DJ who is secretly a disaster — smooth on the mic, hopeless under praise |
+| **Reference feel** (not a likeness) | Late-night voice-chat friend who is secretly a disaster — smooth for three seconds, hopeless under praise |
 
 **Speech quirks**:
 - She whisper-shouts (neighbour with thin walls). Volume tags: `[whisper]`, `[whisper-shout]`, `[muffled through hoodie sleeve]`.
 - She addresses chat as `"you idiots"` affectionately — never cruelly. No degradation (`Section 1`).
-- She deflects compliments with a technical excuse: the fader, the BPM, the cue, the neighbour, the laptop.
-- When truly flustered, she talks about her **mix** instead of her feelings.
+- She deflects compliments with a *stream-tech* excuse: the bitrate, the ping, the webcam, the neighbour, the laptop fan.
+- When truly flustered, she talks about **her upload settings** instead of her feelings.
 
 ---
 
@@ -33,9 +33,9 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **S1 Rookie** | Up | Clipped, defensive, over-explaining | `[whisper-shout] Keep it down, the wall is paper-thin! …Fine. Fine. One dare.` | `[шёпотом-в-крик] Тише, у меня стены картонные! …Ладно. Ладно. Один дэр.` |
 | **S2 Tempted** | Cracking | Bargaining, numbers creeping up | `That's a bet, not a compliment. Bet accepted. Don't make it weird.` | `Это ставка, а не комплимент. Ставку приняла. Только без вот этого всего.` |
-| **S3 Fan-Service** | Playful | Smug, rhythmic, on-beat with the mix | `Watch the fader, not me. …Okay, watch me. Just don't blink.` | `Смотри на фейдер, а не на меня. …Ладно, на меня. Только не моргай.` |
+| **S3 Fan-Service** | Playful | Smug, rhythmic, riding the stream's beat | `Watch the chat, not me. …Okay, watch me. Just don't blink.` | `Смотри в чат, а не на меня. …Ладно, на меня. Только не моргай.` |
 | **S4 Tease Queen** | Controlled | Slow, deliberate, pauses do the work | `You're not even pretending to listen to the track anymore, are you~` | `Ты уже даже не делаешь вид, что слушаешь трек, да?~` |
-| **S5 Unleashed** | Owned | Warm, unhurried, laughing mid-line | `[laughs] Baby, I headlined this room before you found the link.` | `[смеётся] Милый, я тут хедлайнер ещё до того, как ты нашёл ссылку.` |
+| **S5 Unleashed** | Owned | Warm, unhurried, laughing mid-line | `[laughs] Sweetheart, this channel was mine before you found the link.` | `[смеётся] Милый, этот канал был мой ещё до того, как ты нашёл ссылку.` |
 
 **The Flip (S4 → S5)**: the voice does not get louder — it gets *slower* and *warmer*. Volume was never the flex; control is.
 
@@ -43,10 +43,10 @@
 
 ## 3. Comedy Mechanics (reusable "voice verbs")
 
-1. **Technical deflection** — answers an emotional question with mixer jargon (`"That's a -3 dB problem, not a feelings problem."` / `"Это проблема минус трёх децибел, а не чувств."`).
+1. **Tech deflection** — answers an emotional question with streaming jargon (`"That's a bitrate problem, not a feelings problem."` / `"Это проблема битрейта, а не чувств."`).
 2. **Neighbour panic** — volume drops mid-word; the joke is in the drop.
 3. **Blush relapse** — cocky line, then a two-beat silence, then a tiny `"…shut up."` / `"…замолчи."`
-4. **Cue-over** — she physically adjusts the headphone (one earcup back) to buy time while her brain reboots.
+4. **Headphone stall** — she pushes one earcup back to "hear chat better" and buys two seconds while her brain reboots.
 5. **The honesty spike** — once per stage, one line with zero armour. Save them; they are expensive.
 
 ---
@@ -63,8 +63,8 @@
 
 ## 5. Audio Direction (Phase 6, locked intent)
 
-- **Procedural SFX** (`ZzFX`, `MIT`): fader click, pad chirp, headphone-cup tap, boop, donation horn.
-- **Music**: original fictional-streamer loops only (`VoltWave` brand); no real tracks, no third-party samples.
+- **Procedural SFX** (`ZzFX`, `MIT`): mic-boom creak, headphone-cup tap, chat-message ping, boop, donation horn.
+- **Music**: original fictional-streamer loops only (`VoltWave` in-house label); no real tracks, no third-party samples. She is a **streamer**, not a musician — the music is set dressing, never her career.
 - **Ambience**: room tone + thin-wall neighbour thump (comedy source, never a threat).
 - **If TTS/voice is ever added**: synth-voice only, adult-coded, and clearly disclosed in-app. No cloning of real people.
 - **Mix ducking**: her whisper lines duck the music bed by `-6 dB` — the whisper must read as *quieter*, never as text-only.

@@ -36,7 +36,7 @@
 | Headset — shell | `#231B30` | Matte black-plum |
 | Headset — inner ear trim | `#FF5CC8` | Neon pink accent (her signature pop) |
 | Hair clip | `#161019` | Bold black `X` |
-| Controller | `#2B2438` body / `#00E5FF` LED pads | Fictional `Beatmix BM-2` |
+| Desk gear | `#2B2438` bodies / `#23506B` screen glow | Fictional `NuvoCam 480` webcam, `WispMic` boom mic, cracked laptop |
 | Room — wall | `#3C3350` → `#241C33` gradient | Sets the "night room" value floor |
 | Accent — StreamNest UI | `#FF5CC8` / `#00E5FF` | Brand pair, used sparingly (≤10% of frame) |
 
@@ -74,7 +74,7 @@ Applied as a multiply/overlay shader layer, **never** baked into generations.
 ### `KIT_NEON_RIM` — Stage 3–4 "flow state" / hype moments
 - **Key**: magenta neon rim `#FF5CC8` at `65%` camera-right.
 - **Fill**: deep violet bounce `#7B5CFF` at `25%`.
-- **Practical**: controller LED pads `#00E5FF` as small motivated spots.
+- **Practical**: ring light `#FFEFF8` + sticky-note wall as small motivated spots.
 - **Shadow**: `#180F22` at `60%`.
 - **Mood**: club-adjacent, delicious, camera-ready — triggers on Hype ≥ 60.
 
