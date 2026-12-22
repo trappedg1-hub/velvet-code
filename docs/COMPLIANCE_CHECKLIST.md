@@ -3,6 +3,19 @@
 
 Run and update this checklist before delivering every phase. Any `FAIL` blocks delivery.
 
+## Phase 1A / 1B — Heroine & Style Canon Audit (2026-12-22)
+
+| # | Gate Rule | Status | Verification Evidence |
+| :--- | :--- | :--- | :--- |
+| 1 | **Adult heroine, 23, explicit in lore + every prompt (`Section 1`)** | **PASS** | `IDENTITY BLOCK` and every Phase 1A/1B prompt opens with `23-year-old adult woman`, `mature adult facial structure`, `curvy adult proportions`; age badge in `character_bible.md §1`. |
+| 2 | **No school uniforms / school settings / childlike traits** | **PASS** | `S1_CANON` = hoodie + ribbed tank + lounge shorts + cotton crew socks in a rented apartment; no uniforms, no classroom, `tsurime` adult eye construction enforced in `character_bible.md §6`. |
+| 3 | **All characters are adults; no coercion, no degradation** | **PASS** | Reina is 23 and sets every tier/boundary (`character_bible.md §1 Agency rule`); `voice_bible.md §6` forbids coercive or degrading lines; DJ "Noise Meter" comedy is framed as neighbour annoyance, never blackmail. |
+| 4 | **Non-explicit ecchi only — implied nudity, no acts/fluids** | **PASS** | All 7 generations are clothed portrait/POV beats; `color_script.md §2` limits heat rendering to stylized blush + `28%` white specular sparkle. |
+| 5 | **Fictional brands only (`StreamNest`)** | **PASS** | Real-logo laptop in the first POV test was **caught and regenerated** with an explicitly `completely brand-free, no logos` prompt; gear is fictional `Beatmix BM-2` / `VoltWave`. |
+| 6 | **Foot rules: 5 toes, socks before barefoot, Foot ON/OFF toggle (`v1.2`)** | **PASS** | Phase 1A/1B art is fully socked; `character_bible.md §6` sequences barefoot after Phase 1C sock canon; runtime toggle already shipped in the Phase 0 shell. |
+| 7 | **No third-party art or datasets stored/downloaded (`v1.3`)** | **PASS** | Every asset in `assets_source/` and `prototypes/` was generated in-session; raw 3 MB plates stay in gitignored `assets_source/raw/`, only keyed `65–76 KB` WebPs ship. |
+| 8 | **Prompt lint clean** | **PASS** | All 7 Phase 1A/1B prompts passed `tools/fabric-prompt-helper.mjs` → `ok: true, violations: [], warnings: []`. |
+
 ## Phase 0.5 — Research & Pipeline PoCs Audit (2026-12-22)
 
 | # | Gate Rule | Status | Verification Evidence |

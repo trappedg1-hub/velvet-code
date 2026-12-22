@@ -18,18 +18,19 @@
   - [x] Finalize stack choices (`/docs/TECH_DECISIONS.md`, `/docs/THIRD_PARTY.md`)
   - [x] PoC 1: Chroma-key → trimmed transparent WebP script on synthetic test image (`/tools/chroma-cutout.mjs` + `/prototypes/poc-a-chroma`)
   - [x] PoC 2: Layered 2D puppet demo (breathing, blink, hair sway + cheap 480p webcam filter) (`/prototypes/puppet-webcam-poc.html`)
-  - [ ] **GATE**: User `"OK"` on research findings & stack before Phase 1A
+  - [x] **GATE**: User `"OK"` on research findings & stack ✅ (2026-12-22)
 
-- [ ] **Phase 1A — Heroine Concepts (`ADDENDUM v1.1` + `v1.2`)** *(1 session)*
-  - [ ] Propose 3 distinct grounded 23-year-old beginner streamer candidates (`/docs/character_candidates.md`)
-  - [ ] Generate 1 full-body front + 1 bust-up face per candidate (hoodie, chroma-green) + contact sheet
-  - [ ] **GATE**: User selects candidate (or requests feature mix/regeneration)
+- [x] **Phase 1A — Heroine Concepts (`ADDENDUM v1.1` + `v1.2`)** *(completed 2026-12-22)*
+  - [x] Propose 3 distinct grounded 23-year-old beginner streamer candidates (`/docs/character_candidates.md`)
+  - [x] Generate 1 full-body front per candidate (hoodie, chroma-green) + comparison
+  - [x] **GATE**: User approved **Reina "ReiVolt" Morimoto** + note `"I'm a DJ"` → bedroom-DJ canon
 
-- [ ] **Phase 1B — Art Style Lock (`ADDENDUM v1.1`)** *(1 session)*
-  - [ ] Define & test 3 anime/manhwa style directions on the chosen heroine (same neutral hoodie bust-up) + contact sheet
-  - [ ] **GATE**: User locks style → finalize `/docs/character_bible.md` (`STYLE PREFIX` + `IDENTITY BLOCK`)
+- [x] **Phase 1B — Art Style Lock (`ADDENDUM v1.1`)** *(completed 2026-12-22)*
+  - [x] Define & test 3 anime/manhwa style directions on Reina + 480p webcam POV test (`prototypes/p1b-style/p1b_style_and_pov_sheet.png`)
+  - [x] Lock **B (Korean webtoon/manhwa) + A's bold contour** → `/docs/character_bible.md` (`STYLE PREFIX` + `IDENTITY BLOCK`), `/docs/color_script.md`, `/docs/voice_bible.md`
+  - [ ] **GATE**: User `"OK"` on style + canon bible before Phase 1C
 
-- [ ] **Phase 1C — Canon Package & Foot/POV Reference (`ADDENDUM v1.1` + `v1.2`)** *(1–2 sessions)*
+- [ ] **Phase 1C — Canon Package & Foot/POV Reference (`ADDENDUM v1.1` + `v1.2`)** *(1–2 sessions — next)*
   - [ ] Turnaround reference sheet (front / 3-4 / side / back) + color palette
   - [ ] 8-expression sheet
   - [ ] Foot/Leg reference sheet (front, top, side, sole + socks variant; strict 5-toe check) + 1 Webcam POV test image

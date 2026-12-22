@@ -2,8 +2,8 @@
   "app": {
     "title": "LIVE BLUSH",
     "platform": "StreamNest",
-    "phaseBadge": "PHASE 0 SHELL",
-    "canonPending": "23+ ADULT HEROINE PLACEHOLDER — Canon & Art Style Pending Phase 1A–1C Approval"
+    "phaseBadge": "PHASE 1B · CANON LOCKED",
+    "canonPending": "REINA MORIMOTO · 23 · BEDROOM DJ — Canon & style locked in Phase 1B; Phase 1C canon art in progress"
   },
   "ageGate": {
     "badge": "18+ ADULTS ONLY",
@@ -43,7 +43,7 @@
   "heroine": {
     "stageLabel": "Stage 1 · Rookie Streamer (Age 23)",
     "placeholderTag": "SILHOUETTE PLACEHOLDER",
-    "placeholderSub": "No AI art generated before Phase 1A gate",
+    "placeholderSub": "Silhouette placeholder until Phase 1C canon sprites ship",
     "bubbleIdle": "U-um… can anyone hear me over my laptop fans?!",
     "bubbleTap": "Eep! A donation?! T-thank you!!",
     "bubbleHype": "W-wait, why are there so many hearts in chat?!",

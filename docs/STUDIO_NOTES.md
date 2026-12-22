@@ -1,6 +1,14 @@
 # Studio Notes & Reusable Lessons (`STUDIO_NOTES.md`)
 **Read at session start · Append concise, proven lessons after each task (`ADDENDUM v1.8 §6`)**
 
+## 2026-12-22 — Phase 1A/1B Heroine & Style Canon
+- **Character Designer**: Reina's five identifiers (viewer-right side ponytail, black `X` clip, cat-ear headset with pink trim, beauty mark above left collarbone, silver-lilac over crimson-berry eyes) survived all three style translations without drift — that is the bar for every future sprite.
+- **Art Director**: pure painterly VN (Direction C) is gorgeous but its soft painted edges dissolve at 64 px; the winning recipe is Korean-webtoon skin rendering **plus** classic-TV bold outer contour. Bold contour is not a "cheap" choice, it is a *readability* choice.
+- **Technical Artist**: all three keyed cleanly at `q86` in `65–76 KB`; silver-lilac hair is the harshest despill test in the palette and still shows no fringe. Reuse the same `padding: 6` + `250 KB` cap for canon sprites.
+- **Compliance Officer**: the first webcam POV test slipped a real laptop logo past the prompt. Fixed at the source, not with a blur — regenerate with `completely brand-free, no logos`, and add that phrase to the default POV prompt block from now on. *(Caught before delivery; logged in `COMPLIANCE_CHECKLIST.md`.)*
+- **Narrative Director**: the user's "I'm a DJ" note is a gift — the controller gives her a permanent silhouette prop, a physical fluster tell (slapping the fader), a ready-made upgrade tree, and a non-coercive comedy engine (thin walls vs. bass). Folded into `character_bible.md`, `voice_bible.md`, and the P3–P4 backlog.
+- **Game Director**: `Track Drop` (rhythm dare) and the `Request Hour` vibe vote are the strongest DJ hooks; queued as P3–P4 features, not scope creep into P1C.
+
 ## 2026-12-22 — Phase 0.5 Research & Technical PoCs
 - **Technical Artist (`tools/chroma-cutout.mjs`)**:
   - Standard green despill `fgG = max(fgR, fgB)` leaves a faint cool-cyan tint on lavender/pink anime hair; clamping green against `min(fgR, fgB) + (max - min) * 0.45` restores clean lavender hues while preserving semi-transparent `50%` chiffon over `#00FF00` chroma!

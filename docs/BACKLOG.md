@@ -1,15 +1,27 @@
 # LIVE BLUSH — Prioritized Studio Backlog (`BACKLOG.md`)
 **Owner**: Executive Producer (`ADDENDUM v1.8`)
 
-## P0.5 — Open-Source & Pipeline Research (Next Up)
-1. **`/docs/RESEARCH.md`**: Shortlist & evaluate `D1–D10` open-source repos/packages (economy/big-numbers, 2D puppet rig, chroma cutout, consistency workflows, webtoon scroll, RU/EN text templates, Web Audio, simulation/QA) with verified permissive licenses.
-2. **`/docs/consistency_playbook.md` & `/docs/TECH_DECISIONS.md`**: Lock rendering engine (Canvas 2D vs PixiJS), big-number module, cutscene schema, and Arena `images: [...]` reference workflow.
-3. **PoC A (`/tools` / `/prototypes`)**: HSV chroma-key + green-despill (preserving sheer fabric edge softness) → trimmed `WebP` (`<= 250 KB`) script tested on a synthetic sprite.
-4. **PoC B (`/prototypes`)**: Layered 2D puppet rig (breathing, random 2–6s blink, hair sway, tap squash/stretch) + cheap 480p webcam filter & hosiery tint test.
+## P0.5 — Open-Source & Pipeline Research — ✅ DONE (commit `c413516`)
+1. **`/docs/RESEARCH.md`** — `D1–D10` live-verified table with `ADOPT / MAYBE / REJECT`.
+2. **`/docs/consistency_playbook.md` & `/docs/TECH_DECISIONS.md`** — stack locked; `images: [...]` reference workflow.
+3. **PoC A** — `tools/chroma-cutout.mjs` verified (`7.5 KB` WebP, zero green halo, semi-sheer alpha retained).
+4. **PoC B** — `prototypes/puppet-webcam-poc.html` (7-layer puppet + WebGL2 480p shader).
+
+## P1B — Canon Lock — ✅ DONE (approved style B + DJ canon)
+1. **`/docs/character_bible.md`** — locked `STYLE PREFIX`, `IDENTITY BLOCK`, `S1_CANON` outfit, prompt-assembly order, do/never list.
+2. **`/docs/color_script.md`** — full hex palette, blush/heat gradient string, 3 locked lighting kits, hosiery overlay table.
+3. **`/docs/voice_bible.md`** — native-written RU + EN stage-by-stage lines, comedy mechanics, delivery rules.
+
+## DJ Identity — Follow-up Mechanics (user is a DJ; queue for P3–P4)
+1. **`Track Drop` tier-4 dare** — a `120–128 BPM` rhythmic timing bar synced to the stream's music bed; perfect drops convert Hype into a *Set Streak* multiplier.
+2. **`Cue Move` reaction beat** — one-earcup-back animation used as her "fluster stall"; costs nothing, buys `0.8 s` of visible acting.
+3. **`Request Hour` chat loop** — viewers vote on the next track's vibe (Comedy / Sultry / Chill) which tints the lighting kit, never the outfit.
+4. **`Beatmix BM-2` upgrade tree** — grounded flat upgrades on her actual controller (fader caps, LED pad pack, secondhand CDJ #2) instead of abstract "+5% tip".
+5. **Balance hook** — BPM vs. neighbour Noise Meter: louder sets earn more but spike Ban Risk / neighbour complaints (comedy, never coercion).
 
 ## P1A → P1C — Canon & Art Gates (Approval Required at Each Step)
-1. **P1A**: `/docs/character_candidates.md` (3 distinct 23yo grounded beginner streamers) + full-body & bust-up chroma-green generations + Studio Dailies contact sheet.
-2. **P1B**: 3 anime/manhwa style tests on chosen heroine + `/docs/color_script.md` + lock `/docs/character_bible.md` & `/docs/voice_bible.md`.
+1. **P1A** — ✅ DONE: `/docs/character_candidates.md`; user approved **Reina "ReiVolt" Morimoto** (+ DJ canon note).
+2. **P1B** — ✅ DONE: `prototypes/p1b-style/p1b_style_and_pov_sheet.png`; style B+A locked in `character_bible.md`, `color_script.md`, `voice_bible.md`.
 3. **P1C**: Turnaround sheet, 8-expression sheet, 5-toe Foot/Leg & Sheer Hosiery reference sheet, Webcam POV test, and 3 Stage 1–2 outfits in `/assets_source/canon/`.
 
 ## P2 → P6 — Core Production

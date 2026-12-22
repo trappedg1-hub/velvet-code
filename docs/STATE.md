@@ -8,9 +8,11 @@
   - **Phase 0**: Tool & Platform Capability Audit (`/docs/CAPABILITY_AUDIT.md`), consolidated Master Brief + Addendums (`v1.1`, `v1.2`, `v1.3`, `v1.8`), TypeScript + Vite + Vitest scaffold, GitHub Pages CI (`.github/workflows/ci-pages.yml`), asset/i18n gates, playable RU/EN placeholder game shell.
   - **Special Studio Study (Fabric, Sheer, Mesh & Hosiery)**: `/docs/FABRIC_AND_HOSIERY_RESEARCH.md`, `/assets_source/prompts/fabric_library.md`, and `/tools/fabric-prompt-helper.mjs`.
   - **Phase 0.5**: Open-Source & Content-Generation Research (`/docs/RESEARCH.md`, `/docs/consistency_playbook.md`, `/docs/TECH_DECISIONS.md`, `/assets_source/prompts/library.md`) + **PoC A** (`tools/chroma-cutout.mjs` soft-ramp despill WebP pipeline) + **PoC B** (`prototypes/puppet-webcam-poc.html` 7-layer 2D puppet + WebGL2 480p webcam shader).
-- **Next Scheduled Phase**: **Phase 1A** (`ADDENDUM v1.1` — `/docs/character_candidates.md` with 3 distinct grounded 23-year-old beginner streamer concepts + full-body & bust-up chroma-green generations + Studio Dailies contact sheet). **Awaiting user `"OK"`**.
+  - **Phase 1A**: `/docs/character_candidates.md` — 3 distinct grounded 23-year-old candidates (Mira / Yuna / Reina) with matching full-body chroma generations. **User APPROVED Candidate C — Reina "ReiVolt" Morimoto**, with the note **"I'm a DJ"** folded into canon (bedroom-DJ identity, `Beatmix BM-2` controller, vinyl crate, foam panels, thin-wall whisper comedy).
+  - **Phase 1B**: 3 style directions (classic TV cel / Korean webtoon-manhwa / painterly VN) + 1 webcam-POV test rendered on Reina → `prototypes/p1b-style/p1b_style_and_pov_sheet.png`; **locked** `STYLE PREFIX` + `IDENTITY BLOCK` in `/docs/character_bible.md`, plus `/docs/color_script.md` and `/docs/voice_bible.md`. Chosen style: **B (Korean webtoon/manhwa) hybridized with A's bold contour discipline** for 64 px readability.
+- **Next Scheduled Phase**: **Phase 1C** (`ADDENDUM v1.1 §C` — canon package in `/assets_source/canon/reina/`: turnaround sheet, 8-face expression sheet, palette proof, 5-toe foot/leg reference sheet (socks before barefoot), and 3 Stage 1–2 outfits). **Awaiting user `"OK"`**.
 - **Asset Budget Watch**:
-  - Stage 0/1 asset payload: `0 KB` external images (`< 3,072 KB` cap).
+  - Stage 0/1 shipped asset payload: `0 KB` external images (`< 3,072 KB` cap); Phase 1B keyed reference sprites measured at `65–76 KB` WebP each (within the `<=250 KB` per-sprite cap).
   - Runtime JS+CSS bundle: `< 35 KB` uncompressed (`0` runtime npm dependencies in Phase 0).
 
 ## Risk Register

@@ -3,6 +3,27 @@
 All notable changes to **LIVE BLUSH** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.0.3-p1b] - 2026-12-22 — Phase 1A Heroine Lock + Phase 1B Style Canon (Reina "ReiVolt")
+
+### Approved
+- **Candidate C — Reina "ReiVolt" Morimoto approved** as the heroine (23, adult, tall curvy gap-moe beauty). User note **"I'm a DJ"** folded into canon: bedroom-DJ identity, fictional `Beatmix BM-2` two-deck controller, vinyl crate, taped foam acoustic panels, whisper-under-the-thin-wall comedy engine.
+
+### Added
+- `/docs/character_bible.md` — **locked** `STYLE PREFIX` (Korean webtoon/manhwa + bold-contour hybrid), verbatim `IDENTITY BLOCK`, `S1_CANON` outfit, expression/pose discipline, 7-step prompt assembly order, do/never rules, asset naming + manifest convention.
+- `/docs/color_script.md` — 30-value locked hex palette, runtime blush/heat gradient string, 3 lighting kits (`KIT_MONITOR_LAMP` / `KIT_NEON_RIM` / `KIT_GOLDEN_BACKLIGHT`), hosiery overlay table with the inverse-grazing rule, stage mood arc, colorist QA gate.
+- `/docs/voice_bible.md` — vocal identity, stage-by-stage RU/EN signature lines (native RU), 5 reusable comedy mechanics, bubble length rules, Phase 6 audio intent, compliance guardrails.
+- `prototypes/p1b-style/render-p1b-sheets.mjs` — runs the production chroma pipeline over the 3 style directions and composites the Studio Dailies sheet.
+- `prototypes/p1b-style/p1b_style_and_pov_sheet.png` — A/B/C style directions + 480p webcam POV test.
+- `assets_source/derived/p1b/style_test_webcam_pov_480p.webp` — `480x640` in-game 480p webcam proof.
+
+### Measured
+- Keyed reference sprites (Reina, `S1_CANON`): `65.0 / 70.5 / 76.3 KB` WebP at `q86`, sizes `381–391 × 1132`, bottom-center anchor `0.4987, 0.9938`, **zero green fringe** on silver-lilac hair.
+- 480p POV proof: `480×640`, `53.7 KB` WebP.
+
+### Changed
+- `docs/character_candidates.md` — Candidate C rewritten around bedroom DJing; approval recorded; Phase 1A identity wording marked superseded by the bible.
+- `src/i18n/en.json` + `src/i18n/ru.json` — phase badge → `PHASE 1B · CANON LOCKED`, canon footer → Reina's canon/DJ line, placeholder subtitle updated.
+
 ## [0.0.2-p0.5] - 2026-12-22 — Phase 0.5: Open-Source Research, Stack Lock & 2 Technical PoCs
 ### Added
 - **Research & Architecture Decisions (`/docs` & `/assets_source/prompts`)**:
